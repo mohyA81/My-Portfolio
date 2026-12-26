@@ -44,22 +44,22 @@ function About() {
             >
               <div className="space-y-6 text-(--text-muted) leading-8 text-lg">
                 <p>
-                  I'm <span className="font-semibold text-white">Tiara</span>, a Software Engineering graduate and Frontend Developer 
-                  focused on building modern, responsive, and user-friendly web experiences.
+                  I'm <span className="font-semibold text-white">Tiara</span>, a Software Engineering graduate focused on 
+                  combining data automation with practical software solutions.
                 </p>
                 
                 <p>
-                  I started with software development and gradually became more interested in the frontend side of building 
-                  products. especially the part where code turns into something people can actually see and interact with.
+                  Instead of making teams deal with messy spreadsheets, repetitive reporting, or disorganized client inquiries, 
+                  I build focused tools that simplify these tasks using Python, Pandas, and data processing techniques.
                 </p>
 
                 <p>
-                  Alongside software development, I've been exploring Machine Learning and intelligent systems, 
-                  which is an area I plan to keep developing in the future.
+                  With a background in React, JavaScript, and front-end development, I also focus on making the results clear, 
+                  accessible, and easy to use — whether it's a browser-based report, a product catalog, or an organized data file.
                 </p>
 
                 <p>
-                Right now, I'm focused on building my experience through real projects and working with people who are building interesting things.
+                Through Client Service Kits, I turn these skills into ready-to-use tools and tailored solutions for everyday business needs.
                 </p>
               </div>
 
@@ -84,11 +84,11 @@ function About() {
                     <Brain className="text-purple-300" size={22} />
 
                     <span className="text-sm text-(--text-muted)">
-                      AI & ML
+                      Fast Turnaround
                     </span>
                   </div>
 
-                  <p className="text-3xl font-bold">Growing</p>
+                  <p className="text-3xl font-bold">1–5 Days</p>
                 </div>
 
                 {/* Clients */}
@@ -111,11 +111,11 @@ function About() {
                     <Sparkles className="text-purple-300" size={22} />
 
                     <span className="text-sm text-(--text-muted)">
-                      Learning
+                      Custom to Your Files
                     </span>
                   </div>
 
-                  <p className="text-xl sm:text-3xl font-bold">Every Day</p>
+                  <p className="text-xl sm:text-3xl font-bold">100%</p>
                 </div>
               </div>
             </motion.div>
