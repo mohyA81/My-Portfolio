@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Code2, Globe } from "lucide-react";
+import { ArrowRight, Activity, Layers, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 import SectionTitle from "../ui/SectionTitle";
@@ -9,113 +9,124 @@ import PricingModal from "../pricing/PricingModal";
 
 const services = [
   {
-    id: "portfolio",
+    id: "data-health",
     number: "01",
-    icon: Code2,
-    title: "Portfolio Website",
+    icon: Activity,
+    title: "Data Health Snapshot",
     description:
-      "A modern and responsive portfolio website designed to showcase your work, skills, experience, and personal brand.",
+      "Automated quality checks for your weekly CSV/Excel reports—catching duplicates, missing values, and anomalies before presentation.",
     features: [
-      "Responsive design",
-      "Projects showcase",
-      "Contact form",
-      "Modern animations",
+      "Duplicate & missing-value detection",
+      "Numeric anomaly & format flags",
+      "Clear visual charts & summary",
+      "Actionable fix checklist",
     ],
     packages: [
       {
         name: "Starter",
-        price: 200,
-        description: "A simple and professional online presence.",
+        price: 149,
+        featured: true,
+        description: "One-time automated check on your weekly report files.",
         features: [
-          "1-page responsive website",
-          "Modern custom design",
-          "About & contact sections",
-          "Mobile responsive",
-          "Basic animations",
+          "CSV / Excel input support",
+          "Duplicate & null detection",
+          "Schema & format validation",
+          "Visual summary report (HTML/PNG)",
+          "Delivery: 1–2 business days",
         ],
       },
       {
-        name: "Professional",
-        price: 350,
-        featured: true,
-        description: "A complete portfolio for professionals and freelancers.",
+        name: "With Setup",
+        price: 229,
+        description: "Includes reusable Python script setup for your team.",
         features: [
           "Everything in Starter",
-          "Projects showcase",
-          "Services section",
-          "Contact form",
-          "Advanced animations",
-          "Social media integration",
-        ],
-      },
-      {
-        name: "Premium",
-        price: 500,
-        description: "A polished portfolio with a more advanced experience.",
-        features: [
-          "Everything in Professional",
-          "Advanced interactions",
-          "Custom sections",
-          "Project details / modal",
-          "Performance optimization",
-          "Post-launch adjustments",
+          "Reusable CLI script",
+          "Custom validation rules",
+          "Quick usage documentation",
+          "Delivery: 2–3 business days",
         ],
       },
     ],
   },
-
   {
-    id: "landing",
+    id: "catalog-showcase",
     number: "02",
-    icon: Globe,
-    title: "Instagram Landing Page",
+    icon: Layers,
+    title: "Catalog-to-Showcase Pipeline",
     description:
-      "A focused landing page designed to turn Instagram visitors into customers, clients, or leads.",
+      "Turn raw project spreadsheets or studio catalogs into clean JSON datasets and minimal, client-ready HTML or PDF showcases.",
     features: [
-      "Conversion-focused design",
-      "Mobile-first layout",
-      "Strong call-to-actions",
-      "Social media integration",
+      "Data cleaning & standardization",
+      "Smart tagging & concise summaries",
+      "Clean JSON dataset export",
+      "Minimal HTML / PDF showcase",
     ],
     packages: [
       {
-        name: "Starter",
-        price: 100,
-        description: "A clean landing page for a simple offer.",
-        features: [
-          "1-page landing page",
-          "Responsive design",
-          "Call-to-action section",
-          "Contact / social links",
-          "Basic animations",
-        ],
-      },
-      {
-        name: "Professional",
-        price: 150,
+        name: "Growth",
+        price: 299,
         featured: true,
-        description: "A conversion-focused landing page for your brand.",
+        description: "Complete pipeline from messy spreadsheet to showcase.",
         features: [
-          "Everything in Starter",
-          "Custom sections",
-          "Multiple call-to-actions",
-          "Social media integration",
-          "Advanced animations",
-          "Mobile optimization",
+          "CSV / Excel normalization",
+          "Automated tags & summaries",
+          "Structured JSON output",
+          "Minimal client-ready HTML showcase",
+          "Delivery: 2–4 business days",
         ],
       },
       {
-        name: "Premium",
-        price: 220,
-        description:
-          "A highly polished landing page for a stronger online presence.",
+        name: "AI Enhanced",
+        price: 399,
+        description: "Adds pluggable LLM copywriting and PDF export.",
         features: [
-          "Everything in Professional",
-          "Custom visual design",
-          "Advanced interactions",
-          "Lead / contact form",
-          "Performance optimization",
-          "Post-launch adjustments",
+          "Everything in Growth",
+          "LLM hook for polished descriptions",
+          "Print-ready PDF export",
+          "Custom brand color styling",
+          "Delivery: 3–5 business days",
+        ],
+      },
+    ],
+  },
+  {
+    id: "lead-triage",
+    number: "03",
+    icon: Sparkles,
+    title: "Lead Triage & AI Inbox Kit",
+    description:
+      "Automate sorting, field extraction, and reply drafting for incoming client messages and project inquiries.",
+    features: [
+      "Inquiry classification & priority",
+      "Budget, scope & deadline extraction",
+      "Missing-info alerts",
+      "Ready-to-review reply drafts",
+    ],
+    packages: [
+      {
+        name: "Pro",
+        price: 499,
+        featured: true,
+        description: "Lightweight AI workflow for cleaner client intake.",
+        features: [
+          "Auto-classification of inquiries",
+          "Structured field extraction (JSON/CSV)",
+          "Missing-details flagging",
+          "Human-in-the-loop draft replies",
+          "Delivery: 3–5 business days",
+        ],
+      },
+      {
+        name: "Full Bundle",
+        price: 790,
+        description: "All three packages combined with initial sample setup.",
+        features: [
+          "Data Health Snapshot",
+          "Catalog-to-Showcase Pipeline",
+          "Lead Triage & AI Inbox Kit",
+          "Setup on your sample files",
+          "Save $157 vs individual packages",
         ],
       },
     ],
@@ -140,12 +151,13 @@ function Services() {
           <ScrollReveal>
             <SectionTitle
               title="My Services"
-              subtitle="Simple, modern websites designed to help you build a stronger online presence."
+              subtitle="Productized Python, data, and AI packages built to save your team hours of manual work—with fixed pricing and fast delivery."
             />
 
-            <div className="grid gap-6 mt-14 lg:grid-cols-2">
+            <div className="grid gap-6 mt-14 lg:grid-cols-3">
               {services.map((service, index) => {
                 const Icon = service.icon;
+                const startingPrice = service.packages[0].price;
 
                 return (
                   <motion.article
@@ -160,12 +172,12 @@ function Services() {
                       duration: 0.6,
                       delay: index * 0.1,
                     }}
-                    className="group relative overflow-hidden rounded-4xl border border-white/10 bg-white/3 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-purple-400/30 hover:bg-white/4.5 sm:p-8"
+                    className="group relative flex flex-col overflow-hidden rounded-4xl border border-white/10 bg-white/3 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-purple-400/30 hover:bg-white/4.5 sm:p-8"
                   >
                     {/* Subtle glow */}
                     <div className="absolute w-56 h-56 transition-all duration-700 rounded-full pointer-events-none -right-24 -top-24 bg-purple-500/10 blur-3xl group-hover:bg-purple-500/15" />
 
-                    <div className="relative">
+                    <div className="relative flex flex-col flex-1">
                       {/* Header */}
                       <div className="flex items-start justify-between">
                         <div className="flex items-center justify-center text-purple-300 border h-14 w-14 rounded-2xl border-purple-400/20 bg-purple-500/10">
@@ -178,49 +190,65 @@ function Services() {
                       </div>
 
                       {/* Title */}
-                      <h3 className="mt-8 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                      <h3 className="mt-8 text-2xl font-bold tracking-tight text-white">
                         {service.title}
                       </h3>
 
+                      {/* Starting Price */}
+                      <p className="mt-2 text-sm font-semibold text-purple-300">
+                        From ${startingPrice} <span className="font-normal text-white/45">/ one-time</span>
+                      </p>
+
                       {/* Description */}
-                      <p className="mt-4 max-w-xl text-sm leading-7 text-(--text-muted) sm:text-base">
+                      <p className="mt-4 text-sm leading-7 text-(--text-muted)">
                         {service.description}
                       </p>
 
                       {/* Features */}
-                      <div className="grid gap-3 mt-8 sm:grid-cols-2">
+                      <div className="grid gap-3 mt-7">
                         {service.features.map((feature) => (
                           <div
                             key={feature}
                             className="flex items-center gap-3 text-sm text-white/65"
                           >
                             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple-300" />
-
                             <span>{feature}</span>
                           </div>
                         ))}
                       </div>
 
-                      {/* Divider */}
-                      <div className="h-px my-8 bg-white/10" />
+                      {/* Spacer + Divider */}
+                      <div className="mt-auto">
+                        <div className="h-px my-7 bg-white/10" />
 
-                      {/* CTA */}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedService(service)}
-                        className="flex items-center justify-between w-full px-5 py-4 text-sm font-semibold text-white transition-all duration-300 border rounded-2xl border-white/10 bg-white/5 hover:border-purple-400/30 hover:bg-purple-500/10"
-                      >
-                        <span>View Pricing</span>
+                        {/* CTA */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedService(service)}
+                          className="flex items-center justify-between w-full px-5 py-4 text-sm font-semibold text-white transition-all duration-300 border rounded-2xl border-white/10 bg-white/5 hover:border-purple-400/30 hover:bg-purple-500/10"
+                        >
+                          <span>View Pricing</span>
 
-                        <ArrowRight
-                          size={18}
-                          className="transition-transform duration-300 group-hover:translate-x-1"
-                        />
-                      </button>
+                          <ArrowRight
+                            size={18}
+                            className="transition-transform duration-300 group-hover:translate-x-1"
+                          />
+                        </button>
+                      </div>
                     </div>
                   </motion.article>
                 );
               })}
+            </div>
+
+            {/* Bundle Callout */}
+            <div className="mt-8 rounded-3xl border border-purple-400/20 bg-purple-500/5 px-6 py-5 text-center backdrop-blur-xl sm:px-8">
+              <p className="text-sm text-white/75 sm:text-base">
+                <strong className="text-white">Need all three?</strong> Get the complete{" "}
+                <span className="text-purple-300 font-semibold">Data &amp; AI Studio Bundle</span>{" "}
+                for <strong className="text-white">$790</strong>{" "}
+                <span className="text-white/45">(save $157)</span> — includes initial setup on your sample files.
+              </p>
             </div>
           </ScrollReveal>
         </Container>
