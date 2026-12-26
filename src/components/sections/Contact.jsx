@@ -58,8 +58,8 @@ function Contact() {
       <Container>
         <ScrollReveal>
           <SectionTitle
-            title="Let's Work Together"
-            subtitle="Have a project in mind? Tell me a little about it and I'll get back to you."
+            title="Let's Connect"
+            subtitle="Open to opportunities, freelance projects, and collaborations."
           />
 
           <div className="mt-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
@@ -79,12 +79,11 @@ function Contact() {
                 </div>
 
                 <h3 className="mt-8 text-2xl font-bold text-white">
-                  Have an idea?
+                  Have something in mind?
                 </h3>
 
                 <p className="mt-4 text-sm leading-7 text-(--text-muted)">
-                  Whether you need a personal portfolio or a landing page for
-                  your business, I'd love to hear about your project.
+                  Whether it's a job opportunity, a custom solution, or one of my products, feel free to reach out.
                 </p>
 
                 <div className="h-px my-8 bg-white/10" />
@@ -182,7 +181,7 @@ function Contact() {
                     type="text"
                     value={form.subject}
                     onChange={handleChange}
-                    placeholder="What would you like to build?"
+                    placeholder="Which package or project? (e.g. Data Health / Showcase / Bundle)"
                     required
                     className="w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-purple-400/40 focus:bg-black/30"
                   />
@@ -202,7 +201,7 @@ function Contact() {
                     name="message"
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Tell me about your project..."
+                    placeholder="Briefly describe your files, workflow, or goal..."
                     rows="6"
                     required
                     className="w-full resize-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-purple-400/40 focus:bg-black/30"
@@ -234,7 +233,7 @@ function Contact() {
                     "Sending..."
                   ) : (
                     <>
-                      Send Message
+                      Request a Demo
                       <Send size={17} />
                     </>
                   )}
