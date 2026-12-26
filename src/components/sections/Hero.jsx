@@ -12,7 +12,7 @@ const socialLinks = [
   },
   {
     label: "Email",
-    href: "mailto:mohy.atlookhanloo@gmail.com",
+    href: "mailto:mohadesehatloukhanloo@gmail.com",
   },
 ];
 
@@ -59,7 +59,7 @@ function Hero() {
             >
             <span className="inline-flex items-center gap-2 px-4 py-2 text-sm border rounded-full border-violet-400/20 bg-violet-500/10 text-violet-200 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-violet-400" />
-              Frontend Developer
+              Python, Data & AI Automation
               <span className="w-1 h-1 rounded-full bg-violet-400/50" />
               Software Engineer
             </span>
@@ -74,11 +74,11 @@ function Hero() {
           >
             Building
             <span className="block text-transparent bg-linear-to-r from-violet-300 via-purple-400 to-fuchsia-400 bg-clip-text">
-              modern web
+            Practical Digital
             </span>
-            experiences.
+             Solutions
           </motion.h1>
-
+ 
           {/* Description */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -86,8 +86,9 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="mt-8 max-w-2xl text-base leading-7 text-(--text-muted) sm:text-lg"
           >
-            I’m Tiara, a Software Engineering graduate focused on building clean, responsive, and user-friendly web experiences with React, JavaScript, and Tailwind CSS. 
-            I also have experience with C#, .NET, SQL, Python, and Machine Learning.
+            I’m Tiara, a Software Engineering graduate building lightweight Python automation tools, 
+            data quality dashboards, and AI workflows—alongside clean, responsive web interfaces that 
+            turn raw data into something you can actually use and share.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -114,7 +115,7 @@ function Hero() {
               }}
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-violet-500 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-violet-400 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]"
             >
-              Let’s Work Together
+              Book a Free Sample Test
               <ArrowUpRight
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -122,10 +123,10 @@ function Hero() {
             </button>
 
             <button
-              onClick={scrollToAbout}
+              onClick={scrollToServices}
               className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-medium text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-violet-400/30 hover:bg-white/10 hover:text-white"
             >
-              More About Me
+              Explore Packages
             </button>
           </motion.div>
 
