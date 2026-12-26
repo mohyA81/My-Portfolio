@@ -7,6 +7,33 @@ import ScrollReveal from "../common/ScrollReveal";
 
 const projects = [
   {
+    title: "Data Health Snapshot",
+    category: "Data Quality & Reporting",
+    description:
+      "An automated Python pipeline that checks weekly CSV/Excel files for duplicate rows, missing values, and anomalies—exporting a clear visual report and error checklist before you share data with your team or clients.",
+    image: "/images/projects/Data Health.PNG",
+    technologies: ["Python", "Pandas", "Matplotlib","Data Cleaning"],
+    githubUrl: "https://github.com/mohyA81/Client-Service-Kits/tree/main/packages/data-health-snapshot",
+  },
+  {
+    title: "Catalog-to-Showcase Pipeline",
+    category: "Automation & Web Output",
+    description:
+      "Turns raw studio project spreadsheets and scattered notes into a clean JSON dataset and a minimal, client-ready HTML/PDF showcase. Includes a pluggable AI hook for generating concise summaries and tags.",
+    image: "/images/projects/Catalog Showcase.PNG",
+    technologies: ["Python", "Pandas", "Jinja2", "AI Workflow"],
+    githubUrl: "https://github.com/mohyA81/Client-Service-Kits/tree/main/packages/catalog-to-showcase",
+  },
+    {
+    title: "Lead Triage & AI Inbox Kit",
+    category: "AI Automation",
+    description:
+      "A lightweight workflow that classifies incoming client inquiries, extracts key fields (budget, project type, deadline), flags missing details, and drafts clear replies ready for human review.",
+    image: "/images/projects/Lead Replies.PNG",
+    technologies: ["Python", "NLP / AI", "JSON", "Workflow Automation"],
+    githubUrl: "https://github.com/mohyA81/Client-Service-Kits/tree/main/packages/lead-triage-kit",
+  },
+  {
     title: "Personal Portfolio",
     category: "Web Development",
     description:
