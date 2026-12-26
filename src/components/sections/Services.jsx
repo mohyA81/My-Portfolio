@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { ArrowRight, Activity, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, Activity, Workflow, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 
 import SectionTitle from "../ui/SectionTitle";
@@ -9,124 +10,103 @@ import PricingModal from "../pricing/PricingModal";
 
 const services = [
   {
-    id: "data-health",
+    id: "data-cleanup",
     number: "01",
     icon: Activity,
-    title: "Data Health Snapshot",
+    title: "Spreadsheet Cleanup",
+    price: 29,
     description:
-      "Automated quality checks for your weekly CSV/Excel reports—catching duplicates, missing values, and anomalies before presentation.",
+      "Clean up messy CSV and Excel files, identify data quality issues, and get your data ready for reliable reporting.",
     features: [
-      "Duplicate & missing-value detection",
-      "Numeric anomaly & format flags",
-      "Clear visual charts & summary",
-      "Actionable fix checklist",
+      "Duplicate and missing-value detection",
+      "Inconsistent format checks",
+      "Data cleaning and standardization",
+      "Clear data quality report",
     ],
+    delivery: "1–2 business days",
+    idealFor:
+      "Small businesses, consultants, and teams working with spreadsheets.",
     packages: [
       {
-        name: "Starter",
-        price: 149,
-        featured: true,
-        description: "One-time automated check on your weekly report files.",
+        name: "Data Cleanup",
+        price: 29,
+        description:
+          "A practical cleanup and quality check for one CSV or Excel file.",
         features: [
-          "CSV / Excel input support",
-          "Duplicate & null detection",
-          "Schema & format validation",
-          "Visual summary report (HTML/PNG)",
+          "One CSV or Excel file (up to 2,000 rows)",
+          "Duplicate and missing-value checks",
+          "Basic format and consistency checks",
+          "Up to 3 agreed cleaning rules",
+          "Cleaned file and HTML summary report",
           "Delivery: 1–2 business days",
         ],
       },
-      {
-        name: "With Setup",
-        price: 229,
-        description: "Includes reusable Python script setup for your team.",
-        features: [
-          "Everything in Starter",
-          "Reusable CLI script",
-          "Custom validation rules",
-          "Quick usage documentation",
-          "Delivery: 2–3 business days",
-        ],
-      },
     ],
   },
   {
-    id: "catalog-showcase",
+    id: "workflow-automation",
     number: "02",
-    icon: Layers,
-    title: "Catalog-to-Showcase Pipeline",
+    icon: Workflow,
+    title: "Python Workflow Automation",
+    price: 79,
     description:
-      "Turn raw project spreadsheets or studio catalogs into clean JSON datasets and minimal, client-ready HTML or PDF showcases.",
+      "Automate repetitive data tasks with small Python tools that save time and reduce manual work.",
     features: [
-      "Data cleaning & standardization",
-      "Smart tagging & concise summaries",
-      "Clean JSON dataset export",
-      "Minimal HTML / PDF showcase",
+      "Automated CSV and Excel processing",
+      "File conversion and organization",
+      "Recurring report generation",
+      "Reusable Python scripts",
     ],
+    delivery: "2–4 business days",
+    idealFor:
+      "Small teams and businesses with repetitive data processing tasks.",
     packages: [
       {
-        name: "Growth",
-        price: 299,
-        featured: true,
-        description: "Complete pipeline from messy spreadsheet to showcase.",
+        name: "Task Automation",
+        price: 79,
+        description:
+          "A small Python tool built around one clearly defined repetitive task.",
         features: [
-          "CSV / Excel normalization",
-          "Automated tags & summaries",
-          "Structured JSON output",
-          "Minimal client-ready HTML showcase",
+          "One agreed automation workflow",
+          "CSV / Excel processing",
+          "Reusable Python script",
+          "Basic usage instructions",
+          "One revision",
           "Delivery: 2–4 business days",
         ],
       },
-      {
-        name: "AI Enhanced",
-        price: 399,
-        description: "Adds pluggable LLM copywriting and PDF export.",
-        features: [
-          "Everything in Growth",
-          "LLM hook for polished descriptions",
-          "Print-ready PDF export",
-          "Custom brand color styling",
-          "Delivery: 3–5 business days",
-        ],
-      },
     ],
   },
   {
-    id: "lead-triage",
+    id: "business-data",
     number: "03",
-    icon: Sparkles,
-    title: "Lead Triage & AI Inbox Kit",
+    icon: Layers,
+    title: "Business Data Organization",
+    price: 59,
     description:
-      "Automate sorting, field extraction, and reply drafting for incoming client messages and project inquiries.",
+      "Turn scattered business information, customer inquiries, and project data into structured, easy-to-use outputs.",
     features: [
-      "Inquiry classification & priority",
-      "Budget, scope & deadline extraction",
-      "Missing-info alerts",
-      "Ready-to-review reply drafts",
+      "Lead classification and organization",
+      "Structured data extraction",
+      "Product and project catalog processing",
+      "HTML reports and showcases",
     ],
+    delivery: "2–4 business days",
+    idealFor:
+      "Agencies, independent consultants, and small service businesses.",
     packages: [
       {
-        name: "Pro",
-        price: 499,
-        featured: true,
-        description: "Lightweight AI workflow for cleaner client intake.",
+        name: "Data Organization",
+        price: 59,
+        description:
+          "Organize one dataset or inquiry list into a structured, usable format.",
         features: [
-          "Auto-classification of inquiries",
-          "Structured field extraction (JSON/CSV)",
-          "Missing-details flagging",
-          "Human-in-the-loop draft replies",
-          "Delivery: 3–5 business days",
-        ],
-      },
-      {
-        name: "Full Bundle",
-        price: 790,
-        description: "All three packages combined with initial sample setup.",
-        features: [
-          "Data Health Snapshot",
-          "Catalog-to-Showcase Pipeline",
-          "Lead Triage & AI Inbox Kit",
-          "Setup on your sample files",
-          "Save $157 vs individual packages",
+          "One agreed input file",
+          "Data organization and classification",
+          "Structured CSV or JSON output",
+          "Basic summary report",
+          "One revision",
+          "Delivery: 2–4 business days",
         ],
       },
     ],
@@ -151,13 +131,12 @@ function Services() {
           <ScrollReveal>
             <SectionTitle
               title="My Services"
-              subtitle="Productized Python, data, and AI packages built to save your team hours of manual work—with fixed pricing and fast delivery."
+              subtitle="Practical data and Python solutions to help small businesses save time, organize information, and work more efficiently."
             />
 
             <div className="grid gap-6 mt-14 lg:grid-cols-3">
               {services.map((service, index) => {
                 const Icon = service.icon;
-                const startingPrice = service.packages[0].price;
 
                 return (
                   <motion.article
@@ -174,11 +153,9 @@ function Services() {
                     }}
                     className="group relative flex flex-col overflow-hidden rounded-4xl border border-white/10 bg-white/3 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-purple-400/30 hover:bg-white/4.5 sm:p-8"
                   >
-                    {/* Subtle glow */}
                     <div className="absolute w-56 h-56 transition-all duration-700 rounded-full pointer-events-none -right-24 -top-24 bg-purple-500/10 blur-3xl group-hover:bg-purple-500/15" />
 
                     <div className="relative flex flex-col flex-1">
-                      {/* Header */}
                       <div className="flex items-start justify-between">
                         <div className="flex items-center justify-center text-purple-300 border h-14 w-14 rounded-2xl border-purple-400/20 bg-purple-500/10">
                           <Icon size={24} strokeWidth={1.8} />
@@ -189,45 +166,42 @@ function Services() {
                         </span>
                       </div>
 
-                      {/* Title */}
                       <h3 className="mt-8 text-2xl font-bold tracking-tight text-white">
                         {service.title}
                       </h3>
 
-                      {/* Starting Price */}
                       <p className="mt-2 text-sm font-semibold text-purple-300">
-                        From ${startingPrice} <span className="font-normal text-white/45">/ one-time</span>
+                        From ${service.price}
+                        <span className="font-normal text-white/45">
+                          {" "} / project
+                        </span>
                       </p>
 
-                      {/* Description */}
                       <p className="mt-4 text-sm leading-7 text-(--text-muted)">
                         {service.description}
                       </p>
 
-                      {/* Features */}
                       <div className="grid gap-3 mt-7">
                         {service.features.map((feature) => (
                           <div
                             key={feature}
-                            className="flex items-center gap-3 text-sm text-white/65"
+                            className="flex items-start gap-3 text-sm text-white/65"
                           >
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple-300" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-300" />
                             <span>{feature}</span>
                           </div>
                         ))}
                       </div>
 
-                      {/* Spacer + Divider */}
                       <div className="mt-auto">
                         <div className="h-px my-7 bg-white/10" />
 
-                        {/* CTA */}
                         <button
                           type="button"
                           onClick={() => setSelectedService(service)}
                           className="flex items-center justify-between w-full px-5 py-4 text-sm font-semibold text-white transition-all duration-300 border rounded-2xl border-white/10 bg-white/5 hover:border-purple-400/30 hover:bg-purple-500/10"
                         >
-                          <span>View Pricing</span>
+                          <span>View Service Details</span>
 
                           <ArrowRight
                             size={18}
@@ -241,14 +215,23 @@ function Services() {
               })}
             </div>
 
-            {/* Bundle Callout */}
-            <div className="mt-8 rounded-3xl border border-purple-400/20 bg-purple-500/5 px-6 py-5 text-center backdrop-blur-xl sm:px-8">
-              <p className="text-sm text-white/75 sm:text-base">
-                <strong className="text-white">Need all three?</strong> Get the complete{" "}
-                <span className="text-purple-300 font-semibold">Data &amp; AI Studio Bundle</span>{" "}
-                for <strong className="text-white">$790</strong>{" "}
-                <span className="text-white/45">(save $157)</span> — includes initial setup on your sample files.
+            <div className="mt-8 rounded-3xl border border-purple-400/20 bg-purple-500/5 px-6 py-6 text-center backdrop-blur-xl sm:px-8">
+              <p className="text-base font-semibold text-white">
+                Have a different task in mind?
               </p>
+
+              <p className="mt-2 text-sm leading-6 text-white/55">
+                Tell me what you need, and we can discuss a solution that fits
+                your workflow.
+              </p>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-purple-300 transition-colors hover:text-purple-200"
+              >
+                Let's talk
+                <ArrowRight size={16} />
+              </a>
             </div>
           </ScrollReveal>
         </Container>
